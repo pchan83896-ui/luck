@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำนายดวงชะตา: การเดินทาง & การโยกย้าย</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Prompt', sans-serif; }</style>
+</head>
+<body class="bg-gradient-to-br from-neutral-950 via-cyan-950 to-black min-h-screen py-10 px-4 text-cyan-50">
+    <div class="max-w-2xl mx-auto mb-4 flex justify-between items-center px-2">
+        <a href="index.html" class="text-xs bg-cyan-900/40 hover:bg-cyan-800/60 text-cyan-200 px-3 py-1.5 rounded-lg border border-cyan-700/40 transition">← กลับหน้าหลัก</a>
+        <span class="text-xs text-cyan-400 font-semibold">✈️ ธีม: การเดินทางและการโยกย้าย</span>
+    </div>
+
+    <div id="app" class="max-w-2xl mx-auto bg-neutral-900/95 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden border border-cyan-800/50">
+        <div class="bg-gradient-to-r from-cyan-950 via-teal-950 to-neutral-950 text-white p-6 text-center border-b border-cyan-800/40">
+            <h1 class="text-2xl md:text-3xl font-bold mb-1 text-cyan-200">✈️ พยากรณ์การเดินทาง & การย้ายถิ่น</h1>
+            <p class="text-cyan-400 text-sm">ตรวจเช็กดวงการเดินทาง ทริปท่องเที่ยว และการโยกย้าย 10 ข้อ</p>
+        </div>
+
+        <div id="start-screen" class="p-8 text-center">
+            <div class="mb-6 text-cyan-400">
+                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h2 class="text-xl font-semibold text-cyan-200 mb-3">ช่วงนี้คุณมีแผนเดินทางไกลหรือโยกย้ายที่อยู่หรือไม่?</h2>
+            <p class="text-gray-400 mb-6 text-sm">ร่วมทำนายทิศทางการเดินทางเพื่อความปลอดภัย ความราบรื่น และโชคดีตลอดทริป</p>
+            <button onclick="startQuiz()" class="bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-neutral-950 font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">เริ่มทำนายการเดินทาง</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden p-6 md:p-8">
+            <div class="flex justify-between items-center mb-6 border-b border-cyan-900/40 pb-4">
+                <span id="question-counter" class="text-sm font-semibold text-cyan-300 bg-cyan-950/80 px-3 py-1 rounded-full border border-cyan-800/40">ข้อที่ 1 / 10</span>
+                <div class="w-1/2 bg-neutral-800 rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar" class="bg-cyan-500 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+            <h3 id="question-text" class="text-lg md:text-xl font-medium text-cyan-100 mb-6 min-h-[60px]"></h3>
+            <div id="options-container" class="space-y-3 mb-6"></div>
+            <div class="flex justify-between pt-4 border-t border-cyan-900/40">
+                <button id="prev-btn" onclick="prevQuestion()" class="hidden text-gray-400 hover:text-white font-medium px-4 py-2 rounded-lg border border-cyan-900/40 transition bg-neutral-800/50">ย้อนกลับ</button>
+                <div class="ml-auto"><button id="next-btn" onclick="nextQuestion()" disabled class="bg-neutral-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition">ถัดไป</button></div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden p-8 text-center">
+            <h2 class="text-2xl font-bold text-cyan-200 mb-2">คำทำนายด้านการเดินทางของคุณ</h2>
+            <div id="result-badge" class="text-base font-semibold text-cyan-300 mb-4 bg-cyan-950/80 inline-block px-4 py-1.5 rounded-full border border-cyan-800/50"></div>
+            <p id="result-description" class="text-gray-300 text-sm md:text-base leading-relaxed mb-6 text-left bg-neutral-950/60 p-6 rounded-xl border border-cyan-900/40"></p>
+            <div id="summary-box" class="mb-8 text-left bg-cyan-950/40 p-4 rounded-xl border border-cyan-900/50 hidden">
+                <h4 class="font-semibold text-cyan-300 mb-2 text-sm">📜 รายละเอียดคำตอบ:</h4>
+                <div id="summary-content" class="text-xs text-gray-400 space-y-1 max-h-40 overflow-y-auto pr-2"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="downloadResult()" class="bg-cyan-600 hover:bg-cyan-500 text-neutral-950 font-bold py-3 px-6 rounded-xl shadow transition">📥 บันทึกคำทำนาย</button>
+                <button onclick="restartQuiz()" class="bg-neutral-800 hover:bg-neutral-700 text-gray-300 font-semibold py-3 px-6 rounded-xl transition">ทำนายใหม่อีกครั้ง</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "ช่วงนี้คุณมีโอกาสได้เดินทางไกลหรือเดินทางต่างจังหวัด/ต่างประเทศบ่อยแค่ไหน?", options: [{ text: "เดินทางบ่อย มีทริปต่อเนื่อง", points: 3 }, { text: "มีวางแผนไว้บ้างตามโอกาส", points: 2 }, { text: "เดินทางน้อย อยู่กับที่เป็นหลัก", points: 1 }] },
+            { q: "ความพร้อมในการเตรียมตัวก่อนออกเดินทางของคุณเป็นอย่างไร?", options: [{ text: "วางแผนลัดกุม จองตั๋วที่พักเรียบร้อยสมบูรณ์", points: 3 }, { text: "เตรียมตัวพอประมาณ เน้นความยืดหยุ่น", points: 2 }, { text: "เดินทางแบบปุบปับกระทันหัน", points: 1 }] },
+            { q: "คุณกังวลเรื่องอุบัติเหตุหรืออุปสรรคระหว่างเดินทางมากน้อยแค่ไหน?", options: [{ text: "มีความมั่นใจ ปลอดภัยไร้กังวล", points: 3 }, { text: "รอบคอบระมัดระวังตัวดี", points: 2 }, { text: "มีความกังวลใจเรื่องการเดินทางอยู่บ้าง", points: 1 }] },
+            { q: "หากต้องเผชิญกับสถานการณ์เดินทางล่าช้า คุณรับมืออย่างไร?", options: [{ text: "ตั้งสติและปรับแผนหน้างานได้อย่างรวดเร็ว", points: 3 }, { text: "มีหงุดหงิดบ้างแต่ก็ผ่านไปได้", points: 2 }, { text: "เครียดและหงุดหงิดง่ายเมื่อตารางเวลาเปลี่ยน", points: 1 }] },
+            { q: "ทริปการเดินทางของคุณมักจะพบเจอประสบการณ์ที่ดีหรือคนช่วยเหลือไหม?", options: [{ text: "เจอคนดีๆ และเรื่องประทับใจเสมอ", points: 3 }, { text: "ราบรื่นดีไม่มีปัญหาอะไรพิเศษ", points: 2 }, { text: "เคยเจออุปสรรคหรือความวุ่นวายระหว่างทาง", points: 1 }] },
+            { q: "ความตั้งใจในการโยกย้ายที่อยู่หรือเปลี่ยนสภาพแวดล้อมใหม่ในช่วงนี้?", options: [{ text: "มีเกณฑ์โยกย้ายหรือเปลี่ยนถิ่นฐานที่เจริญขึ้น", points: 3 }, { text: "อยู่บ้านหลังเดิมหรือที่เดิมมั่นคงดี", points: 2 }, { text: "รู้สึกเบื่อหน่ายอยากย้ายแต่ยังไม่พร้อม", points: 1 }] },
+            { q: "การเดินทางเพื่อการทำงานหรือติดต่อธุรกิจให้ผลลัพธ์ที่ดีไหม?", options: [{ text: "เดินทางไปเจรจาสำเร็จลุล่วงด้วยดี", points: 3 }, { text: "งานเดินหน้าปกติ พอได้ผลลัพธ์", points: 2 }, { text: "เหนื่อยกับการเดินทางแต่ผลงานไม่คุ้มค่า", points: 1 }] },
+            { q: "คุณชอบการเดินทางแบบผจญภัยหรือการเดินทางพักผ่อนสะดวกสบาย?", options: [{ text: "ชอบลุยๆ ค้นหาประสบการณ์แปลกใหม่", points: 3 }, { text: "ผสมผสานทั้งเที่ยวสนุกและพักผ่อน", points: 2 }, { text: "เน้นพักผ่อนนอนโรงแรมสบายๆ เท่านั้น", points: 1 }] },
+            { q: "การเดินทางคนเดียวหรือเดินทางกับเพื่อนฝูงให้พลังงานที่ดีกว่ากัน?", options: [{ text: "ชอบอิสระเดินทางคนเดียวค้นพบตัวเอง", points: 3 }, { text: "เดินทางกับเพื่อนหรือครอบครัวสนุกกว่า", points: 2 }, { text: "ไม่อยากเดินทางไกลกับใครวุ่นวาย", points: 1 }] },
+            { q: "ภาพรวมดวงการเดินทางของคุณในรอบนี้มองเห็นทิศทางใด?", options: [{ text: "เดินทางราบรื่น ปลอดภัย รับโชคจากการเดินทาง", points: 3 }, { text: "การเดินทางทั่วไปปกติไม่มีเหตุร้าย", points: 2 }, { text: "ควรตรวจเช็กยานพาหนะและความปลอดภัยให้รอบคอบ", points: 1 }] }
+        ];
+        let currentQuestion = 0; let userAnswers = new Array(questions.length).fill(null);
+        function startQuiz() { document.getElementById('start-screen').classList.add('hidden'); document.getElementById('quiz-screen').classList.remove('hidden'); loadQuestion(); }
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = `${currentQuestion + 1}. ${q.q}`;
+            document.getElementById('question-counter').textContent = `ข้อที่ ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            const container = document.getElementById('options-container'); container.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const isSelected = userAnswers[currentQuestion] === index;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border transition flex items-center justify-between ${isSelected ? 'border-cyan-500 bg-cyan-950/60 text-cyan-200' : 'border-cyan-900/40 bg-neutral-900/40 hover:bg-neutral-800 text-gray-300'}`;
+                btn.innerHTML = `<span>${opt.text}</span><span class="w-5 h-5 rounded-full border flex items-center justify-center ${isSelected ? 'border-cyan-400 bg-cyan-600 text-white' : 'border-gray-600'}">${isSelected ? '✓' : ''}</span>`;
+                btn.onclick = () => { userAnswers[currentQuestion] = index; loadQuestion(); };
+                container.appendChild(btn);
+            });
+            document.getElementById('prev-btn').classList.toggle('hidden', currentQuestion === 0);
+            const nextBtn = document.getElementById('next-btn');
+            if (userAnswers[currentQuestion] !== null) {
+                nextBtn.disabled = false; nextBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-neutral-950 font-bold py-2 px-6 rounded-lg shadow transition";
+                nextBtn.textContent = currentQuestion === questions.length - 1 ? "เปิดคำทำนาย" : "ถัดไป";
+            } else {
+                nextBtn.disabled = true; nextBtn.className = "bg-neutral-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition";
+            }
+        }
+        function nextQuestion() { if (currentQuestion < questions.length - 1) { currentQuestion++; loadQuestion(); } else { showResult(); } }
+        function prevQuestion() { if (currentQuestion > 0) { currentQuestion--; loadQuestion(); } }
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden'); document.getElementById('result-screen').classList.remove('hidden');
+            const totalScore = userAnswers.reduce((sum, ansIdx, qIdx) => sum + (ansIdx !== null ? questions[qIdx].options[ansIdx].points : 0), 0);
+            let title = totalScore >= 25 ? "✈️ นักเดินทางผู้ไร้ขีดจำกัด ปลอดภัยโชคดี" : totalScore >= 18 ? "🚗 การเดินทางราบรื่นปลอดภัยตามมาตรฐาน" : "⚠️ ช่วงต้องเพิ่มความระมัดระวังในการเดินทาง";
+            let desc = totalScore >= 25 ? "ดวงการเดินทางโดดเด่นมาก ทริปราบรื่นปลอดภัย มีเกณฑ์รับประสบการณ์ใหม่ๆ ที่ยอดเยี่ยมจากการเดินทาง" : totalScore >= 18 ? "การเดินทางปกติ ไม่มีอุปสรรคใหญ่หลวง วางแผนรอบคอบเดินทางได้ราบรื่น" : "ช่วงนี้ควรตรวจสอบความปลอดภัย ยานพาหนะ และวางแผนเผื่อเวลาเดินทางให้รอบคอบเป็นพิเศษ";
+            document.getElementById('result-badge').textContent = title; document.getElementById('result-description').innerHTML = desc;
+            const summaryBox = document.getElementById('summary-box'), summaryContent = document.getElementById('summary-content');
+            summaryBox.classList.remove('hidden'); summaryContent.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx] !== null ? q.options[userAnswers[idx]].text : "ไม่ได้ตอบ";
+                summaryContent.innerHTML += `<div class="border-b border-cyan-900/30 pb-1 mb-1"><strong>ข้อ ${idx + 1}:</strong> ${q.q}<br><span class="text-cyan-400">✈️ เลือก: ${ans}</span></div>`;
+            });
+        }
+        function downloadResult() {
+            let report = `=== ทำนายดวงชะตา: การเดินทาง ===\nผลลัพธ์: ${document.getElementById('result-badge').innerText}\n\n${document.getElementById('result-description').innerText}`;
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'travel-reading.txt'; a.click();
+        }
+        function restartQuiz() { currentQuestion = 0; userAnswers = new Array(questions.length).fill(null); document.getElementById('result-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); }
+    </script>
+</body>
+</html>

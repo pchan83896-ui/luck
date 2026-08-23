@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำนายดวงชะตา: การเงิน & ทรัพย์สิน</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Prompt', sans-serif; }</style>
+</head>
+<body class="bg-gradient-to-br from-neutral-950 via-amber-950 to-black min-h-screen py-10 px-4 text-amber-50">
+    <div class="max-w-2xl mx-auto mb-4 flex justify-between items-center px-2">
+        <a href="index.html" class="text-xs bg-amber-900/40 hover:bg-amber-800/60 text-amber-200 px-3 py-1.5 rounded-lg border border-amber-700/40 transition">← กลับหน้าหลัก</a>
+        <span class="text-xs text-amber-400 font-semibold">💰 ธีม: การเงินและความมั่งคั่ง</span>
+    </div>
+    
+    <div id="app" class="max-w-2xl mx-auto bg-neutral-900/90 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden border border-amber-800/50">
+        <div class="bg-gradient-to-r from-amber-900 via-yellow-950 to-neutral-950 text-white p-6 text-center border-b border-amber-800/40">
+            <h1 class="text-2xl md:text-3xl font-bold mb-1 text-amber-200">💰 พยากรณ์กระแสการเงิน</h1>
+            <p class="text-amber-400 text-sm">เจาะลึกกระแสทรัพย์สิน โชคลาภ และการบริหารเงิน 10 ข้อ</p>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="p-8 text-center">
+            <div class="mb-6 text-amber-400">
+                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h2 class="text-xl font-semibold text-amber-200 mb-3">กระแสเงินสดของคุณในช่วงนี้เป็นอย่างไร?</h2>
+            <p class="text-gray-400 mb-6 text-sm">ร่วมค้นหาคำตอบเพื่อเปิดทางรับทรัพย์และหลีกเลี่ยงข้อผิดพลาดทางการเงิน</p>
+            <button onclick="startQuiz()" class="bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-neutral-950 font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">เริ่มทำนายการเงิน</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden p-6 md:p-8">
+            <div class="flex justify-between items-center mb-6 border-b border-amber-900/40 pb-4">
+                <span id="question-counter" class="text-sm font-semibold text-amber-300 bg-amber-950/80 px-3 py-1 rounded-full border border-amber-800/40">ข้อที่ 1 / 10</span>
+                <div class="w-1/2 bg-neutral-800 rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar" class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+            <h3 id="question-text" class="text-lg md:text-xl font-medium text-amber-100 mb-6 min-h-[60px]"></h3>
+            <div id="options-container" class="space-y-3 mb-6"></div>
+            <div class="flex justify-between pt-4 border-t border-amber-900/40">
+                <button id="prev-btn" onclick="prevQuestion()" class="hidden text-gray-400 hover:text-white font-medium px-4 py-2 rounded-lg border border-amber-900/40 transition bg-neutral-800/50">ย้อนกลับ</button>
+                <div class="ml-auto"><button id="next-btn" onclick="nextQuestion()" disabled class="bg-neutral-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition">ถัดไป</button></div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden p-8 text-center">
+            <h2 class="text-2xl font-bold text-amber-200 mb-2">คำทำนายด้านการเงินของคุณ</h2>
+            <div id="result-badge" class="text-base font-semibold text-amber-300 mb-4 bg-amber-950/80 inline-block px-4 py-1.5 rounded-full border border-amber-800/50"></div>
+            <p id="result-description" class="text-gray-300 text-sm md:text-base leading-relaxed mb-6 text-left bg-neutral-950/60 p-6 rounded-xl border border-amber-900/40"></p>
+            <div id="summary-box" class="mb-8 text-left bg-amber-950/40 p-4 rounded-xl border border-amber-900/50 hidden">
+                <h4 class="font-semibold text-amber-300 mb-2 text-sm">📜 รายละเอียดคำตอบ:</h4>
+                <div id="summary-content" class="text-xs text-gray-400 space-y-1 max-h-40 overflow-y-auto pr-2"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="downloadResult()" class="bg-amber-600 hover:bg-amber-500 text-neutral-950 font-bold py-3 px-6 rounded-xl shadow transition">📥 บันทึกคำทำนาย</button>
+                <button onclick="restartQuiz()" class="bg-neutral-800 hover:bg-neutral-700 text-gray-300 font-semibold py-3 px-6 rounded-xl transition">ทำนายใหม่อีกครั้ง</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "ในช่วงนี้คุณรู้สึกว่าสภาพคล่องทางการเงินเป็นอย่างไร?", options: [{ text: "หมุนเงินคล่องตัว มีเงินเข้ามาเรื่อยๆ", points: 3 }, { text: "พอมีพอกิน ต้องวางแผนรัดเข็มขัด", points: 2 }, { text: "ตึงมือ มีภาระค่าใช้จ่ายรออยู่มาก", points: 1 }] },
+            { q: "มุมมองของคุณต่อการลงทุนหรือการเสี่ยงโชคในช่วงนี้คือ?", options: [{ text: "พร้อมลุย มองหาโอกาสลงทุนใหม่ๆ", points: 3 }, { text: "ลงทุนแบบปลอดภัยและระมัดระวังตัว", points: 2 }, { text: "งดความเสี่ยง เก็บเงินสดไว้ก่อน", points: 1 }] },
+            { q: "หากมีเงินก้อนโตเข้ามาในตอนนี้ คุณจะเลือกทำอะไรเป็นอันดับแรก?", options: [{ text: "นำไปต่อยอดลงทุนสร้างธุรกิจ", points: 3 }, { text: "แบ่งเก็บออมและซื้อของที่อยากได้", points: 2 }, { text: "เคลียร์หนี้สินและเก็บสำรองฉุกเฉิน", points: 1 }] },
+            { q: "คุณมักจะเสียเงินกับเรื่องใดมากที่สุดในชีวิตประจำวัน?", options: [{ text: "การลงทุน การพัฒนาตนเอง หรืออุปกรณ์ทำงาน", points: 3 }, { text: "ค่าใช้จ่ายตามความสุขและความบันเทิง", points: 2 }, { text: "ค่าใช้จ่ายจำเป็นและภาระทางบ้าน", points: 1 }] },
+            { q: "ความกังวลใจเรื่องเงินส่งผลกระทบต่อการนอนของคุณหรือไม่?", options: [{ text: "ไม่เลย วางใจและจัดการได้ดี", points: 3 }, { text: "มีคิดบ้างบางคืนเวลาใกล้จ่ายบิล", points: 2 }, { text: "กังวลจนนอนไม่หลับบ่อยครั้ง", points: 1 }] },
+            { q: "คุณมีแผนการเก็บเงินระยะยาวที่ชัดเจนแค่ไหน?", options: [{ text: "มีเป้าหมายชัดเจนและทำตามแผนได้ดี", points: 3 }, { text: "มีเก็บออมบ้างแต่ยังไม่สม่ำเสมอ", points: 2 }, { text: "ยังไม่มีเงินเก็บเป็นชิ้นเป็นอัน", points: 1 }] },
+            { q: "โอกาสในการได้เงินพิเศษหรือรายได้เสริมในช่วงนี้มีมากน้อยแค่ไหน?", options: [{ text: "มีช่องทางเข้ามาเรื่อยๆ จากความสามารถ", points: 3 }, { text: "พอมีลู่ทางแต่ต้องลงแรงเพิ่ม", points: 2 }, { text: "ค่อนข้างเงียบ มีรายทางเดียว", points: 1 }] },
+            { q: "การยืมเงินหรือให้คนอื่นยืมเงินในช่วงนี้ส่งผลกับคุณไหม?", options: [{ text: "ไม่ยุ่งเกี่ยวกับเรื่องนี้ รักษากระเป๋าตัวเองดีที่สุด", points: 3 }, { text: "ระมัดระวังตัวมากขึ้น ให้ยืมเฉพาะคนสนิท", points: 2 }, { text: "เคยเดือดร้อนเพราะช่วยเหลือคนอื่นเรื่องเงิน", points: 1 }] },
+            { q: "คุณให้ความสำคัญกับ 'การทำบุญเสริมดวงการเงิน' แค่ไหน?", options: [{ text: "ทำสม่ำเสมอและรู้สึกว่าช่วยเสริมพลังบวกได้ดี", points: 3 }, { text: "ทำตามโอกาสและความสะดวก", points: 2 }, { text: "ไม่ค่อยเน้น เน้นลงมือทำเองมากกว่า", points: 1 }] },
+            { q: "ภาพรวมความมั่งคั่งของคุณในอนาคตอันใกล้ คุณมองเห็นอย่างไร?", options: [{ text: "มั่นคงขึ้นและมีโอกาสเติบโตสูง", points: 3 }, { text: "ทรงตัวประคับประคองไปได้", points: 2 }, { text: "ต้องอดทนฝ่าฟันอุปสรรคเรื่องเงินอีกพักใหญ่", points: 1 }] }
+        ];
+        let currentQuestion = 0; let userAnswers = new Array(questions.length).fill(null);
+        function startQuiz() { document.getElementById('start-screen').classList.add('hidden'); document.getElementById('quiz-screen').classList.remove('hidden'); loadQuestion(); }
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = `${currentQuestion + 1}. ${q.q}`;
+            document.getElementById('question-counter').textContent = `ข้อที่ ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            const container = document.getElementById('options-container'); container.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const isSelected = userAnswers[currentQuestion] === index;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border transition flex items-center justify-between ${isSelected ? 'border-amber-500 bg-amber-950/60 text-amber-200' : 'border-amber-900/40 bg-neutral-900/40 hover:bg-neutral-800 text-gray-300'}`;
+                btn.innerHTML = `<span>${opt.text}</span><span class="w-5 h-5 rounded-full border flex items-center justify-center ${isSelected ? 'border-amber-400 bg-amber-600 text-white' : 'border-gray-600'}">${isSelected ? '✓' : ''}</span>`;
+                btn.onclick = () => { userAnswers[currentQuestion] = index; loadQuestion(); };
+                container.appendChild(btn);
+            });
+            document.getElementById('prev-btn').classList.toggle('hidden', currentQuestion === 0);
+            const nextBtn = document.getElementById('next-btn');
+            if (userAnswers[currentQuestion] !== null) {
+                nextBtn.disabled = false; nextBtn.className = "bg-amber-600 hover:bg-amber-500 text-neutral-950 font-bold py-2 px-6 rounded-lg shadow transition";
+                nextBtn.textContent = currentQuestion === questions.length - 1 ? "เปิดคำทำนาย" : "ถัดไป";
+            } else {
+                nextBtn.disabled = true; nextBtn.className = "bg-neutral-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition";
+            }
+        }
+        function nextQuestion() { if (currentQuestion < questions.length - 1) { currentQuestion++; loadQuestion(); } else { showResult(); } }
+        function prevQuestion() { if (currentQuestion > 0) { currentQuestion--; loadQuestion(); } }
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden'); document.getElementById('result-screen').classList.remove('hidden');
+            const totalScore = userAnswers.reduce((sum, ansIdx, qIdx) => sum + (ansIdx !== null ? questions[qIdx].options[ansIdx].points : 0), 0);
+            let title = totalScore >= 25 ? "💎 อภิมหาเศรษฐีผู้มีกระแสทรัพย์หลั่งไหล" : totalScore >= 18 ? "🪙 นักบริหารการเงินผู้มั่นคง" : "⚠️ ช่วงระมัดระวังกระแสเงินสด";
+            let desc = totalScore >= 25 ? "ดวงการเงินพุ่ง ธุรกิจและการลงทุนให้ผลตอบแทนดีเยี่ยม มีเกณฑ์รับทรัพย์ก้อนโต" : totalScore >= 18 ? "การเงินอยู่ในเกณฑ์ราบรื่น บริหารจัดการหนี้สินและค่าใช้จ่ายได้ดี ไม่มีสะดุด" : "ช่วงนี้ควรระมัดระวังการใช้จ่ายเป็นพิเศษ หลีกเลี่ยงการลงทุนที่มีความเสี่ยงสูง";
+            document.getElementById('result-badge').textContent = title; document.getElementById('result-description').innerHTML = desc;
+            const summaryBox = document.getElementById('summary-box'), summaryContent = document.getElementById('summary-content');
+            summaryBox.classList.remove('hidden'); summaryContent.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx] !== null ? q.options[userAnswers[idx]].text : "ไม่ได้ตอบ";
+                summaryContent.innerHTML += `<div class="border-b border-amber-900/30 pb-1 mb-1"><strong>ข้อ ${idx + 1}:</strong> ${q.q}<br><span class="text-amber-400">💰 เลือก: ${ans}</span></div>`;
+            });
+        }
+        function downloadResult() {
+            let report = `=== ทำนายดวงชะตา: การเงิน ===\nผลลัพธ์: ${document.getElementById('result-badge').innerText}\n\n${document.getElementById('result-description').innerText}`;
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'finance-reading.txt'; a.click();
+        }
+        function restartQuiz() { currentQuestion = 0; userAnswers = new Array(questions.length).fill(null); document.getElementById('result-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); }
+    </script>
+</body>
+</html>

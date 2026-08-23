@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำนายดวงชะตา: สุขภาพ & พลังงาน</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Prompt', sans-serif; }</style>
+</head>
+<body class="bg-gradient-to-br from-neutral-950 via-emerald-950 to-black min-h-screen py-10 px-4 text-emerald-50">
+    <div class="max-w-2xl mx-auto mb-4 flex justify-between items-center px-2">
+        <a href="index.html" class="text-xs bg-emerald-900/40 hover:bg-emerald-800/60 text-emerald-200 px-3 py-1.5 rounded-lg border border-emerald-700/40 transition">← กลับหน้าหลัก</a>
+        <span class="text-xs text-emerald-400 font-semibold">🌿 ธีม: สุขภาพและพลังชีวิต</span>
+    </div>
+
+    <div id="app" class="max-w-2xl mx-auto bg-neutral-900/95 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden border border-emerald-800/50">
+        <div class="bg-gradient-to-r from-emerald-900 via-teal-950 to-neutral-950 text-white p-6 text-center border-b border-emerald-800/40">
+            <h1 class="text-2xl md:text-3xl font-bold mb-1 text-emerald-200">🌿 พยากรณ์พลังสุขภาพ</h1>
+            <p class="text-emerald-400 text-sm">ตรวจเช็กสมดุลกาย จิตใจ และพลังงานชีวิต 10 ข้อ</p>
+        </div>
+
+        <div id="start-screen" class="p-8 text-center">
+            <div class="mb-6 text-emerald-400">
+                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+            </div>
+            <h2 class="text-xl font-semibold text-emerald-200 mb-3">พลังงานและสุขภาพกายใจของคุณในตอนนี้เป็นอย่างไร?</h2>
+            <p class="text-gray-400 mb-6 text-sm">สำรวจความสมดุลภายในเพื่อการพักผ่อนและการฟื้นฟูพลังชีวิตที่เหมาะสม</p>
+            <button onclick="startQuiz()" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-neutral-950 font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">เริ่มทำนายสุขภาพ</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden p-6 md:p-8">
+            <div class="flex justify-between items-center mb-6 border-b border-emerald-900/40 pb-4">
+                <span id="question-counter" class="text-sm font-semibold text-emerald-300 bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-800/40">ข้อที่ 1 / 10</span>
+                <div class="w-1/2 bg-neutral-800 rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+            <h3 id="question-text" class="text-lg md:text-xl font-medium text-emerald-100 mb-6 min-h-[60px]"></h3>
+            <div id="options-container" class="space-y-3 mb-6"></div>
+            <div class="flex justify-between pt-4 border-t border-emerald-900/40">
+                <button id="prev-btn" onclick="prevQuestion()" class="hidden text-gray-400 hover:text-white font-medium px-4 py-2 rounded-lg border border-emerald-900/40 transition bg-neutral-800/50">ย้อนกลับ</button>
+                <div class="ml-auto"><button id="next-btn" onclick="nextQuestion()" disabled class="bg-neutral-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition">ถัดไป</button></div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden p-8 text-center">
+            <h2 class="text-2xl font-bold text-emerald-200 mb-2">คำทำนายด้านสุขภาพของคุณ</h2>
+            <div id="result-badge" class="text-base font-semibold text-emerald-300 mb-4 bg-emerald-950/80 inline-block px-4 py-1.5 rounded-full border border-emerald-800/50"></div>
+            <p id="result-description" class="text-gray-300 text-sm md:text-base leading-relaxed mb-6 text-left bg-neutral-950/60 p-6 rounded-xl border border-emerald-900/40"></p>
+            <div id="summary-box" class="mb-8 text-left bg-emerald-950/40 p-4 rounded-xl border border-emerald-900/50 hidden">
+                <h4 class="font-semibold text-emerald-300 mb-2 text-sm">📜 รายละเอียดคำตอบ:</h4>
+                <div id="summary-content" class="text-xs text-gray-400 space-y-1 max-h-40 overflow-y-auto pr-2"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="downloadResult()" class="bg-emerald-600 hover:bg-emerald-500 text-neutral-950 font-bold py-3 px-6 rounded-xl shadow transition">📥 บันทึกคำทำนาย</button>
+                <button onclick="restartQuiz()" class="bg-neutral-800 hover:bg-neutral-700 text-gray-300 font-semibold py-3 px-6 rounded-xl transition">ทำนายใหม่อีกครั้ง</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "คุณภาพการนอนหลับของคุณในช่วงนี้เป็นอย่างไร?", options: [{ text: "หลับสนิทตื่นมาสดชื่นเต็มอิ่ม", points: 3 }, { text: "หลับๆ ตื่นๆ บ้างตามความเครียด", points: 2 }, { text: "นอนไม่ค่อยหลับ พักผ่อนไม่เพียงพอ", points: 1 }] },
+            { q: "ระดับพลังงานและความกระฉับกระเฉงในแต่ละวันของคุณ?", options: [{ text: "พลังงานล้นเหลือ ทำกิจกรรมได้ตลอดวัน", points: 3 }, { text: "มีเหนื่อยบ้างช่วงบ่ายแต่พอไหว", points: 2 }, { text: "อ่อนเพลีย ไร้เรี่ยวแรงตั้งแต่เช้า", points: 1 }] },
+            { q: "คุณรู้สึกมีความเครียดสะสมทางจิตใจมากแค่ไหนในตอนนี้?", options: [{ text: "จิตใจสงบ ผ่อนคลาย ไร้ความกังวล", points: 3 }, { text: "มีเครียดประปรายตามสถานการณ์", points: 2 }, { text: "เครียดสะสม วิตกกังวลบ่อย", points: 1 }] },
+            { q: "พฤติกรรมการรับประทานอาหารของคุณในช่วงนี้เป็นอย่างไร?", options: [{ text: "ทานอาหารมีประโยชน์ตรงเวลาครบ 5 หมู่", points: 3 }, { text: "ทานตามความสะดวก มีหลุดบ้าง", points: 2 }, { text: "ทานไม่เป็นเวลา ทานอาหารฟาสต์ฟู้ดบ่อย", points: 1 }] },
+            { q: "คุณได้ออกกำลังกายหรือขยับร่างกายเพื่อสุขภาพบ้างไหม?", options: [{ text: "ออกกำลังกายสม่ำเสมอเป็นประจำ", points: 3 }, { text: "มีขยับตัวหรือเดินบ้างตามโอกาส", points: 2 }, { text: "แทบไม่ได้ออกกำลังกายเลย นั่งติดที่", points: 1 }] },
+            { q: "อาการปวดเมื่อยตามร่างกาย (เช่น คอ บ่า ไหล่ หลัง) รบกวนคุณไหม?", options: [{ text: "ร่างกายยืดหยุ่นสบาย ไม่มีอาการปวด", points: 3 }, { text: "มีเมื่อยล้าบ้างตามอาการนั่งทำงาน", points: 2 }, { text: "ปวดเรื้อรังจนรบกวนการใช้ชีวิต", points: 1 }] },
+            { q: "สุขภาพจิตใจและความสุขในแต่ละวันของคุณเป็นอย่างไร?", options: [{ text: "มีความสุข จิตใจเบิกบานมองโลกในแง่ดี", points: 3 }, { text: "ทรงตัว มีสุขบ้างเบื่อหน่ายบ้าง", points: 2 }, { text: "รู้สึกหดหู่ ซึมเซา หรือหมดพลังใจ", points: 1 }] },
+            { q: "คุณดื่มน้ำเปล่าและดูแลความชุ่มชื้นให้ร่างกายเพียงพอไหม?", options: [{ text: "ดื่มน้ำสะอาดครบตามปริมาณที่ร่างกายต้องการ", points: 3 }, { text: "ดื่มพอประมาณแต่น้อยไปนิด", points: 2 }, { text: "ดื่มน้ำน้อยมาก หันไปติดเครื่องดื่มหวานๆ", points: 1 }] },
+            { q: "ระบบภูมิคุ้มกันของคุณในช่วงนี้เป็นอย่างไร (เช่น เป็นหวัดง่ายไหม)?", options: [{ text: "แข็งแรงดี ไม่ค่อยเจ็บป่วย", points: 3 }, { text: "มีป่วยเล็กๆ น้อยๆ ตามอากาศ", points: 2 }, { text: "เจ็บป่วยง่าย ภูมิคุ้มกันต่ำ", points: 1 }] },
+            { q: "ความตั้งใจในการดูแลสุขภาพตัวเองในอนาคตอันใกล้นี้?", options: [{ text: "ตั้งใจดูแลตัวเองให้ดียิ่งขึ้นไปอีก", points: 3 }, { text: "อยากปรับเปลี่ยนพฤติกรรมบางอย่าง", points: 2 }, { text: "ยังไม่มีเวลาดูแลตัวเองเป็นพิเศษ", points: 1 }] }
+        ];
+        let currentQuestion = 0; let userAnswers = new Array(questions.length).fill(null);
+        function startQuiz() { document.getElementById('start-screen').classList.add('hidden'); document.getElementById('quiz-screen').classList.remove('hidden'); loadQuestion(); }
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = `${currentQuestion + 1}. ${q.q}`;
+            document.getElementById('question-counter').textContent = `ข้อที่ ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            const container = document.getElementById('options-container'); container.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const isSelected = userAnswers[currentQuestion] === index;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border transition flex items-center justify-between ${isSelected ? 'border-emerald-500 bg-emerald-950/60 text-emerald-200' : 'border-emerald-900/40 bg-neutral-900/40 hover:bg-neutral-800 text-gray-300'}`;
+                btn.innerHTML = `<span>${opt.text}</span><span class="w-5 h-5 rounded-full border flex items-center justify-center ${isSelected ? 'border-emerald-400 bg-emerald-600 text-white' : 'border-gray-600'}">${isSelected ? '✓' : ''}</span>`;
+                btn.onclick = () => { userAnswers[currentQuestion] = index; loadQuestion(); };
+                container.appendChild(btn);
+            });
+            document.getElementById('prev-btn').classList.toggle('hidden', currentQuestion === 0);
+            const nextBtn = document.getElementById('next-btn');
+            if (userAnswers[currentQuestion] !== null) {
+                nextBtn.disabled = false; nextBtn.className = "bg-emerald-600 hover:bg-emerald-500 text-neutral-950 font-bold py-2 px-6 rounded-lg shadow transition";
+                nextBtn.textContent = currentQuestion === questions.length - 1 ? "เปิดคำทำนาย" : "ถัดไป";
+            } else {
+                nextBtn.disabled = true; nextBtn.className = "bg-neutral-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition";
+            }
+        }
+        function nextQuestion() { if (currentQuestion < questions.length - 1) { currentQuestion++; loadQuestion(); } else { showResult(); } }
+        function prevQuestion() { if (currentQuestion > 0) { currentQuestion--; loadQuestion(); } }
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden'); document.getElementById('result-screen').classList.remove('hidden');
+            const totalScore = userAnswers.reduce((sum, ansIdx, qIdx) => sum + (ansIdx !== null ? questions[qIdx].options[ansIdx].points : 0), 0);
+            let title = totalScore >= 25 ? "🌱 พลังชีวิตเปี่ยมล้น ร่างกายแข็งแรงสมบูรณ์" : totalScore >= 18 ? "🍃 สุขภาพกายใจสมดุลปานกลาง" : "⚠️ ช่วงต้องการการพักผ่อนและฟื้นฟูร่างกาย";
+            let desc = totalScore >= 25 ? "สุขภาพกายและใจอยู่ในเกณฑ์ดีเยี่ยม พลังงานชีวิตสูง ปฏิบัติกิจวัตรได้อย่างสดชื่น" : totalScore >= 18 ? "สุขภาพทั่วไปปกติ หมั่นดูแลพักผ่อนให้เพียงพอและออกกำลังกายต่อเนื่อง" : "ร่างกายส่งสัญญาณเตือนว่าควรพักผ่อนให้มากขึ้น จัดสรรเวลาดูแลสุขภาพด่วน";
+            document.getElementById('result-badge').textContent = title; document.getElementById('result-description').innerHTML = desc;
+            const summaryBox = document.getElementById('summary-box'), summaryContent = document.getElementById('summary-content');
+            summaryBox.classList.remove('hidden'); summaryContent.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx] !== null ? q.options[userAnswers[idx]].text : "ไม่ได้ตอบ";
+                summaryContent.innerHTML += `<div class="border-b border-emerald-900/30 pb-1 mb-1"><strong>ข้อ ${idx + 1}:</strong> ${q.q}<br><span class="text-emerald-400">🌿 เลือก: ${ans}</span></div>`;
+            });
+        }
+        function downloadResult() {
+            let report = `=== ทำนายดวงชะตา: สุขภาพ ===\nผลลัพธ์: ${document.getElementById('result-badge').innerText}\n\n${document.getElementById('result-description').innerText}`;
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'health-reading.txt'; a.click();
+        }
+        function restartQuiz() { currentQuestion = 0; userAnswers = new Array(questions.length).fill(null); document.getElementById('result-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); }
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำนายดวงชะตา: การงาน & ธุรกิจ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Prompt', sans-serif; }</style>
+</head>
+<body class="bg-gradient-to-br from-neutral-950 via-blue-950 to-black min-h-screen py-10 px-4 text-blue-50">
+    <div class="max-w-2xl mx-auto mb-4 flex justify-between items-center px-2">
+        <a href="index.html" class="text-xs bg-blue-900/40 hover:bg-blue-800/60 text-blue-200 px-3 py-1.5 rounded-lg border border-blue-700/40 transition">← กลับหน้าหลัก</a>
+        <span class="text-xs text-blue-400 font-semibold">💼 ธีม: การงานและความก้าวหน้า</span>
+    </div>
+
+    <div id="app" class="max-w-2xl mx-auto bg-neutral-900/95 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden border border-blue-800/50">
+        <div class="bg-gradient-to-r from-blue-900 via-indigo-950 to-neutral-950 text-white p-6 text-center border-b border-blue-800/40">
+            <h1 class="text-2xl md:text-3xl font-bold mb-1 text-blue-200">💼 พยากรณ์เส้นทางอาชีพ</h1>
+            <p class="text-blue-400 text-sm">วิเคราะห์ความก้าวหน้า โปรเจกต์ และปัญหากับเพื่อนร่วมงาน 10 ข้อ</p>
+        </div>
+
+        <div id="start-screen" class="p-8 text-center">
+            <div class="mb-6 text-blue-400">
+                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </div>
+            <h2 class="text-xl font-semibold text-blue-200 mb-3">ทิศทางงานของคุณในระยะนี้ราบรื่นดีไหม?</h2>
+            <p class="text-gray-400 mb-6 text-sm">ร่วมตรวจเช็กดวงชะตาด้านการงานเพื่อคว้าโอกาสเลื่อนขั้นหรือแก้ปัญหาที่คั่งค้าง</p>
+            <button onclick="startQuiz()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">เริ่มทำนายการงาน</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden p-6 md:p-8">
+            <div class="flex justify-between items-center mb-6 border-b border-blue-900/40 pb-4">
+                <span id="question-counter" class="text-sm font-semibold text-blue-300 bg-blue-950/80 px-3 py-1 rounded-full border border-blue-800/40">ข้อที่ 1 / 10</span>
+                <div class="w-1/2 bg-neutral-800 rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar" class="bg-blue-500 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+            <h3 id="question-text" class="text-lg md:text-xl font-medium text-blue-100 mb-6 min-h-[60px]"></h3>
+            <div id="options-container" class="space-y-3 mb-6"></div>
+            <div class="flex justify-between pt-4 border-t border-blue-900/40">
+                <button id="prev-btn" onclick="prevQuestion()" class="hidden text-gray-400 hover:text-white font-medium px-4 py-2 rounded-lg border border-blue-900/40 transition bg-neutral-800/50">ย้อนกลับ</button>
+                <div class="ml-auto"><button id="next-btn" onclick="nextQuestion()" disabled class="bg-neutral-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition">ถัดไป</button></div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden p-8 text-center">
+            <h2 class="text-2xl font-bold text-blue-200 mb-2">คำทำนายด้านการงานของคุณ</h2>
+            <div id="result-badge" class="text-base font-semibold text-blue-300 mb-4 bg-blue-950/80 inline-block px-4 py-1.5 rounded-full border border-blue-800/50"></div>
+            <p id="result-description" class="text-gray-300 text-sm md:text-base leading-relaxed mb-6 text-left bg-neutral-950/60 p-6 rounded-xl border border-blue-900/40"></p>
+            <div id="summary-box" class="mb-8 text-left bg-blue-950/40 p-4 rounded-xl border border-blue-900/50 hidden">
+                <h4 class="font-semibold text-blue-300 mb-2 text-sm">📜 รายละเอียดคำตอบ:</h4>
+                <div id="summary-content" class="text-xs text-gray-400 space-y-1 max-h-40 overflow-y-auto pr-2"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="downloadResult()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl shadow transition">📥 บันทึกคำทำนาย</button>
+                <button onclick="restartQuiz()" class="bg-neutral-800 hover:bg-neutral-700 text-gray-300 font-semibold py-3 px-6 rounded-xl transition">ทำนายใหม่อีกครั้ง</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "สถานการณ์งานปัจจุบันของคุณมีความกดดันหรือปัญหาจุกจิกมากแค่ไหน?", options: [{ text: "ราบรื่นดี งานเดินหน้าตามแผน", points: 3 }, { text: "มีอุปสรรคประปรายแต่รับมือได้", points: 2 }, { text: "กดดันสูง ปัญหาเยอะรอบด้าน", points: 1 }] },
+            { q: "ความสัมพันธ์กับเพื่อนร่วมงานหรือหัวหน้างานในเวลานี้เป็นอย่างไร?", options: [{ text: "ยอดเยี่ยม ซัพพอร์ตกันดีมาก", points: 3 }, { text: "ต่างคนต่างทำงานร่วมกันได้ปกติ", points: 2 }, { text: "มีประเด็นขัดแย้งหรือสื่อสารกันไม่ค่อยเข้าใจ", points: 1 }] },
+            { q: "คุณมีโอกาสได้แสดงผลงานชิ้นโบว์แดงหรือเลื่อนขั้นปรับตำแหน่งไหม?", options: [{ text: "มีเกณฑ์โดดเด่น ผู้ใหญ่เห็นผลงานชัดเจน", points: 3 }, { text: "ทำหน้าที่ไปตามปกติ ยังไม่มีการเปลี่ยนแปลง", points: 2 }, { text: "เหนื่อยฟรี ผลงานไม่ค่อยถูกมองเห็น", points: 1 }] },
+            { q: "ความคิดเรื่องการลาออก ย้ายงาน หรือเปลี่ยนสายอาชีพแวบเข้ามาบ่อยแค่ไหน?", options: [{ text: "ไม่คิดเลย สนุกกับงานที่ทำอยู่", points: 3 }, { text: "คิดเป็นบางครั้งตามอารมณ์ชั่ววูบ", points: 2 }, { text: "คิดจริงจังและกำลังมองหาโอกาสใหม่", points: 1 }] },
+            { q: "โปรเจกต์หรือภาระงานที่ได้รับมอบหมายในช่วงนี้สำเร็จลุล่วงด้วยดีไหม?", options: [{ text: "สำเร็จเกินคาด ได้รับคำชม", points: 3 }, { text: "เสร็จตามกำหนดเวลาทั่วไป", points: 2 }, { text: "ติดขัด ล่าช้า หรือต้องแก้หลายรอบ", points: 1 }] },
+            { q: "ไฟในการทำงานหรือแพสชันของคุณตอนนี้อยู่ในระดับใด?", options: [{ text: "ลุกโชน พร้อมสร้างสรรค์สิ่งใหม่ๆ", points: 3 }, { text: "ทรงตัว ทำตามหน้าที่ไปวันๆ", points: 2 }, { text: "หมดไฟ อ่อนล้าทางจิตใจ", points: 1 }] },
+            { q: "การแข่งขันชิงดีชิงเด่นในที่ทำงานส่งผลกระทบต่อคุณหรือไม่?", options: [{ text: "ไม่สนใจ โฟกัสที่งานตัวเองอย่างเดียว", points: 3 }, { text: "รับรู้บ้างแต่หลีกเลี่ยงปัญหาได้", points: 2 }, { text: "ได้รับผลกระทบโดยตรงจากเกมการเมืองในองค์กร", points: 1 }] },
+            { q: "ไอเดียและความคิดสร้างสรรค์ของคุณพรั่งพรูดีไหมในตอนนี้?", options: [{ text: "ไอเดียพุ่งกระฉูด เสนออะไรก็ผ่าน", points: 3 }, { text: "คิดงานออกเรื่อยๆ ตามโจทย์", points: 2 }, { text: "สมองตื้อ คิดอะไรไม่ออก", points: 1 }] },
+            { q: "ความสมดุลระหว่างเวลางานและเวลาส่วนตัว (Work-Life Balance) เป็นอย่างไร?", options: [{ text: "สมดุลดี มีเวลาพักผ่อนเต็มที่", points: 3 }, { text: "มีเอาน้ำหนักไปเรื่องงานบ้างบางวัน", points: 2 }, { text: "งานทับถมจนไม่มีเวลาส่วนตัว", points: 1 }] },
+            { q: "ภาพรวมอนาคตในสายอาชีพของคุณอีก 3 เดือนข้างหน้ามองเห็นอะไร?", options: [{ text: "ความก้าวหน้าและการเติบโตครั้งใหญ่", points: 3 }, { text: "ความมั่นคงคงเดิมในจุดที่เป็นอยู่", points: 2 }, { text: "ความไม่แน่นอนที่ต้องเตรียมรับมือ", points: 1 }] }
+        ];
+        let currentQuestion = 0; let userAnswers = new Array(questions.length).fill(null);
+        function startQuiz() { document.getElementById('start-screen').classList.add('hidden'); document.getElementById('quiz-screen').classList.remove('hidden'); loadQuestion(); }
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = `${currentQuestion + 1}. ${q.q}`;
+            document.getElementById('question-counter').textContent = `ข้อที่ ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            const container = document.getElementById('options-container'); container.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const isSelected = userAnswers[currentQuestion] === index;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border transition flex items-center justify-between ${isSelected ? 'border-blue-500 bg-blue-950/60 text-blue-200' : 'border-blue-900/40 bg-neutral-900/40 hover:bg-neutral-800 text-gray-300'}`;
+                btn.innerHTML = `<span>${opt.text}</span><span class="w-5 h-5 rounded-full border flex items-center justify-center ${isSelected ? 'border-blue-400 bg-blue-600 text-white' : 'border-gray-600'}">${isSelected ? '✓' : ''}</span>`;
+                btn.onclick = () => { userAnswers[currentQuestion] = index; loadQuestion(); };
+                container.appendChild(btn);
+            });
+            document.getElementById('prev-btn').classList.toggle('hidden', currentQuestion === 0);
+            const nextBtn = document.getElementById('next-btn');
+            if (userAnswers[currentQuestion] !== null) {
+                nextBtn.disabled = false; nextBtn.className = "bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded-lg shadow transition";
+                nextBtn.textContent = currentQuestion === questions.length - 1 ? "เปิดคำทำนาย" : "ถัดไป";
+            } else {
+                nextBtn.disabled = true; nextBtn.className = "bg-neutral-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition";
+            }
+        }
+        function nextQuestion() { if (currentQuestion < questions.length - 1) { currentQuestion++; loadQuestion(); } else { showResult(); } }
+        function prevQuestion() { if (currentQuestion > 0) { currentQuestion--; loadQuestion(); } }
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden'); document.getElementById('result-screen').classList.remove('hidden');
+            const totalScore = userAnswers.reduce((sum, ansIdx, qIdx) => sum + (ansIdx !== null ? questions[qIdx].options[ansIdx].points : 0), 0);
+            let title = totalScore >= 25 ? "🏆 ผู้นำแห่งความสำเร็จและความก้าวหน้า" : totalScore >= 18 ? "📈 คนทำงานมืออาชีพผู้มั่นคง" : "⚠️ ช่วงฝ่าฟันอุปสรรคและประคับประคอง";
+            let desc = totalScore >= 25 ? "ดวงการงานโดดเด่นมาก มีเกณฑ์ได้รับความไว้วางใจ เลื่อนขั้น หรือทำโปรเจกต์ใหญ่สำเร็จ" : totalScore >= 18 ? "การงานราบรื่นดี ทำงานตามเป้าหมายได้ตามมาตรฐาน ร่วมมือกับคนรอบข้างได้ดี" : "อาจพบเจอปัญหาจุกจิกหรือความกดดันสูง ควรตั้งสติและบริหารเวลาให้ดี";
+            document.getElementById('result-badge').textContent = title; document.getElementById('result-description').innerHTML = desc;
+            const summaryBox = document.getElementById('summary-box'), summaryContent = document.getElementById('summary-content');
+            summaryBox.classList.remove('hidden'); summaryContent.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx] !== null ? q.options[userAnswers[idx]].text : "ไม่ได้ตอบ";
+                summaryContent.innerHTML += `<div class="border-b border-blue-900/30 pb-1 mb-1"><strong>ข้อ ${idx + 1}:</strong> ${q.q}<br><span class="text-blue-400">💼 เลือก: ${ans}</span></div>`;
+            });
+        }
+        function downloadResult() {
+            let report = `=== ทำนายดวงชะตา: การงาน ===\nผลลัพธ์: ${document.getElementById('result-badge').innerText}\n\n${document.getElementById('result-description').innerText}`;
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'career-reading.txt'; a.click();
+        }
+        function restartQuiz() { currentQuestion = 0; userAnswers = new Array(questions.length).fill(null); document.getElementById('result-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); }
+    </script>
+</body>
+</html>

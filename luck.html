@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำนายดวงชะตา: โชคลาภ & วาสนา</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Prompt', sans-serif; }</style>
+</head>
+<body class="bg-gradient-to-br from-gray-950 via-purple-950 to-black min-h-screen py-10 px-4 text-purple-50">
+    <div class="max-w-2xl mx-auto mb-4 flex justify-between items-center px-2">
+        <a href="index.html" class="text-xs bg-purple-900/40 hover:bg-purple-800/60 text-purple-200 px-3 py-1.5 rounded-lg border border-purple-700/40 transition">← กลับหน้าหลัก</a>
+        <span class="text-xs text-purple-400 font-semibold">✨ ธีม: โชคลาภและวาสนา</span>
+    </div>
+
+    <div id="app" class="max-w-2xl mx-auto bg-gray-900/95 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden border border-purple-800/50">
+        <div class="bg-gradient-to-r from-purple-950 via-violet-950 to-gray-950 text-white p-6 text-center border-b border-purple-800/40">
+            <h1 class="text-2xl md:text-3xl font-bold mb-1 text-purple-200">✨ พยากรณ์โชคลาภ & วาสนา</h1>
+            <p class="text-purple-400 text-sm">เสี่ยงทายดวงดาว ลางสังหรณ์ และโชคลาภลอย 10 ข้อ</p>
+        </div>
+
+        <div id="start-screen" class="p-8 text-center">
+            <div class="mb-6 text-purple-400 animate-pulse">
+                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+            </div>
+            <h2 class="text-xl font-semibold text-purple-200 mb-3">ช่วงนี้ดวงโชคลาภของคุณกำลังเปิดรับสิ่งใด?</h2>
+            <p class="text-gray-400 mb-6 text-sm">เปิดไพ่พลังงานและกระแสลางสังหรณ์เพื่อตรวจดูวาสนาของคุณ</p>
+            <button onclick="startQuiz()" class="bg-gradient-to-r from-purple-700 to-violet-600 hover:from-purple-600 hover:to-violet-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">เริ่มเสี่ยงทายโชคลาภ</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden p-6 md:p-8">
+            <div class="flex justify-between items-center mb-6 border-b border-purple-900/40 pb-4">
+                <span id="question-counter" class="text-sm font-semibold text-purple-300 bg-purple-950/80 px-3 py-1 rounded-full border border-purple-800/40">ข้อที่ 1 / 10</span>
+                <div class="w-1/2 bg-gray-800 rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar" class="bg-purple-500 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+            <h3 id="question-text" class="text-lg md:text-xl font-medium text-purple-100 mb-6 min-h-[60px]"></h3>
+            <div id="options-container" class="space-y-3 mb-6"></div>
+            <div class="flex justify-between pt-4 border-t border-purple-900/40">
+                <button id="prev-btn" onclick="prevQuestion()" class="hidden text-gray-400 hover:text-white font-medium px-4 py-2 rounded-lg border border-purple-900/40 transition bg-gray-800/50">ย้อนกลับ</button>
+                <div class="ml-auto"><button id="next-btn" onclick="nextQuestion()" disabled class="bg-gray-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition">ถัดไป</button></div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden p-8 text-center">
+            <h2 class="text-2xl font-bold text-purple-200 mb-2">คำทำนายด้านโชคลาภวาสนาของคุณ</h2>
+            <div id="result-badge" class="text-base font-semibold text-purple-300 mb-4 bg-purple-950/80 inline-block px-4 py-1.5 rounded-full border border-purple-800/50"></div>
+            <p id="result-description" class="text-gray-300 text-sm md:text-base leading-relaxed mb-6 text-left bg-gray-950/60 p-6 rounded-xl border border-purple-900/40"></p>
+            <div id="summary-box" class="mb-8 text-left bg-purple-950/40 p-4 rounded-xl border border-purple-900/50 hidden">
+                <h4 class="font-semibold text-purple-300 mb-2 text-sm">📜 รายละเอียดคำตอบ:</h4>
+                <div id="summary-content" class="text-xs text-gray-400 space-y-1 max-h-40 overflow-y-auto pr-2"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="downloadResult()" class="bg-purple-700 hover:bg-purple-600 text-white font-bold py-3 px-6 rounded-xl shadow transition">📥 บันทึกคำทำนาย</button>
+                <button onclick="restartQuiz()" class="bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold py-3 px-6 rounded-xl transition">ทำนายใหม่อีกครั้ง</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "ลางสังหรณ์หรือความรู้สึกบอกเหตุของคุณในช่วงนี้มีความแม่นยำแค่ไหน?", options: [{ text: "แม่นยำมาก ฝันหรือสังหรณ์อะไรมักเป็นจริง", points: 3 }, { text: "มีรู้สึกบ้างเป็นบางครั้งคราว", points: 2 }, { text: "ไม่ค่อยมีความรู้สึกพิเศษเรื่องนี้", points: 1 }] },
+            { q: "คุณมีความเชื่อเรื่องสิ่งศักดิ์สิทธิ์หรือการขอพรโชคลาภมากน้อยเพียงใด?", options: [{ text: "ศรัทธาและมักได้ผลลัพธ์ที่น่าทึ่งเสมอ", points: 3 }, { text: "เคารพและทำบุญตามโอกาส", points: 2 }, { text: "เน้นพึ่งพาตนเองเป็นหลัก", points: 1 }] },
+            { q: "ความฝันยามค่ำคืนของคุณในช่วงนี้มีตัวเลขหรือลางบอกเหตุเด่นชัดไหม?", options: [{ text: "มีความฝันแปลกๆ หรือฝันเห็นสิ่งมงคลชัดเจน", points: 3 }, { text: "ฝันทั่วไปจำรายละเอียดไม่ค่อยได้", points: 2 }, { text: "นอนหลับลึกจนไม่ฝันเลย", points: 1 }] },
+            { q: "ดวงการเสี่ยงโชคหรือลาภลอยในช่วงนี้ของคุณรู้สึกอย่างไร?", options: [{ text: "รู้สึกมีดวงเฮง มีเกณฑ์รับโชคเล็กๆ น้อยๆ", points: 3 }, { text: "กลางๆ ได้มาตามความเหมาะสม", points: 1 }, { text: "ไม่ค่อยมีดวงทางนี้ เน้นน้ำพักน้ำแรง", points: 1 }] },
+            { q: "บังเอิญเจอเลขมงคลหรือเหตุการณ์ซ้ำๆ (Synchronicity) บ่อยแค่ไหน?", options: [{ text: "เจอตัวเลขเดิมหรือสัญญาณแปลกๆ บ่อยมาก", points: 3 }, { text: "มีผ่านตาบ้างบางครั้ง", points: 2 }, { text: "ไม่เคยสังเกตเลย", points: 1 }] },
+            { q: "การทำบุญสร้างกุศลหรือการช่วยเหลือผู้อื่นของคุณในช่วงนี้?", options: [{ text: "ทำสม่ำเสมอและรู้สึกถึงพลังงานบุญกุศล", points: 3 }, { text: "ทำตามโอกาสและกำลังทรัพย์", points: 2 }, { text: "นานๆ ครั้งตามความสะดวก", points: 1 }] },
+            { q: "คุณรู้สึกว่าช่วงนี้ชีวิตมี 'ปาฏิหาริย์' หรือความบังเอิญดีๆ เกิดขึ้นบ้างไหม?", options: [{ text: "มีเรื่องเหลือเชื่อและโชคดีเข้ามาบ่อย", points: 3 }, { text: "มีราบรื่นบ้างตามสถานการณ์", points: 2 }, { text: "ทุกอย่างเป็นไปตามตรรกะปกติ", points: 1 }] },
+            { q: "พลังงานรอบตัวคุณตอนนี้เหมาะกับการเริ่มต้นเสี่ยงโชคหรือลุ้นรับทรัพย์ไหม?", options: [{ text: "พลังงานเปิดรับ โชคชะตาเข้าข้าง", points: 3 }, { text: "พอมีลุ้นเล็กๆ น้อยๆ พอเป็นสีสัน", points: 2 }, { text: "ควรงดเว้นและตั้งหน้าตั้งตาทำงานดีกว่า", points: 1 }] },
+            { q: "เครื่องรางของขลังหรือวัตถุมงคลที่คุณบูชามีความเชื่อมโยงกับคุณไหม?", options: [{ text: "รู้สึกถึงพลังงานคุ้มครองและโชคลาภเด่นชัด", points: 3 }, { text: "มีพกติดตัวเพื่อความสบายใจ", points: 2 }, { text: "ไม่ได้บูชาหรือพกสิ่งใดเลย", points: 1 }] },
+            { q: "ภาพรวมวาสนาและโชคชะตาของคุณในรอบเดือนนี้มองเห็นอะไร?", options: [{ text: "ดวงชะตาขาขึ้น มีเกณฑ์รับโชคก้อนโต", points: 3 }, { text: "ความสุขสงบและโชคลาภตามอัตภาพ", points: 2 }, { text: "ต้องอาศัยความเพียรพยายามเป็นหลัก", points: 1 }] }
+        ];
+        let currentQuestion = 0; let userAnswers = new Array(questions.length).fill(null);
+        function startQuiz() { document.getElementById('start-screen').classList.add('hidden'); document.getElementById('quiz-screen').classList.remove('hidden'); loadQuestion(); }
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = `${currentQuestion + 1}. ${q.q}`;
+            document.getElementById('question-counter').textContent = `ข้อที่ ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            const container = document.getElementById('options-container'); container.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const isSelected = userAnswers[currentQuestion] === index;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border transition flex items-center justify-between ${isSelected ? 'border-purple-500 bg-purple-950/60 text-purple-200' : 'border-purple-900/40 bg-gray-900/40 hover:bg-gray-800 text-gray-300'}`;
+                btn.innerHTML = `<span>${opt.text}</span><span class="w-5 h-5 rounded-full border flex items-center justify-center ${isSelected ? 'border-purple-400 bg-purple-600 text-white' : 'border-gray-600'}">${isSelected ? '✓' : ''}</span>`;
+                btn.onclick = () => { userAnswers[currentQuestion] = index; loadQuestion(); };
+                container.appendChild(btn);
+            });
+            document.getElementById('prev-btn').classList.toggle('hidden', currentQuestion === 0);
+            const nextBtn = document.getElementById('next-btn');
+            if (userAnswers[currentQuestion] !== null) {
+                nextBtn.disabled = false; nextBtn.className = "bg-purple-700 hover:bg-purple-600 text-white font-bold py-2 px-6 rounded-lg shadow transition";
+                nextBtn.textContent = currentQuestion === questions.length - 1 ? "เปิดคำทำนาย" : "ถัดไป";
+            } else {
+                nextBtn.disabled = true; nextBtn.className = "bg-gray-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition";
+            }
+        }
+        function nextQuestion() { if (currentQuestion < questions.length - 1) { currentQuestion++; loadQuestion(); } else { showResult(); } }
+        function prevQuestion() { if (currentQuestion > 0) { currentQuestion--; loadQuestion(); } }
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden'); document.getElementById('result-screen').classList.remove('hidden');
+            const totalScore = userAnswers.reduce((sum, ansIdx, qIdx) => sum + (ansIdx !== null ? questions[qIdx].options[ansIdx].points : 0), 0);
+            let title = totalScore >= 25 ? "🌟 ผู้มีบุญญาธิการ ดวงโชคลาภพุ่งสูงสุดขีด" : totalScore >= 18 ? "🌙 ดวงวาสนาปานกลาง มีโชคตามสมควร" : "🕯️ ช่วงเวลาแห่งการสะสมบุญสร้างกุศล";
+            let desc = totalScore >= 25 ? "ดวงโชคลาภโดดเด่นมาก มีเกณฑ์ได้รับลาภลอยหรือข่าวดีเรื่องโชคชะตาอย่างไม่คาดฝัน" : totalScore >= 18 ? "ดวงชะตาสมดุล มีโชคลาภเข้ามาตามอัตภาพและความเพียรพยายาม" : "ควรงดเว้นการเสี่ยงโชค หันมาเน้นการสร้างบุญกุศลและการทำงานสร้างอนาคต";
+            document.getElementById('result-badge').textContent = title; document.getElementById('result-description').innerHTML = desc;
+            const summaryBox = document.getElementById('summary-box'), summaryContent = document.getElementById('summary-content');
+            summaryBox.classList.remove('hidden'); summaryContent.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx] !== null ? q.options[userAnswers[idx]].text : "ไม่ได้ตอบ";
+                summaryContent.innerHTML += `<div class="border-b border-purple-900/30 pb-1 mb-1"><strong>ข้อ ${idx + 1}:</strong> ${q.q}<br><span class="text-purple-400">✨ เลือก: ${ans}</span></div>`;
+            });
+        }
+        function downloadResult() {
+            let report = `=== ทำนายดวงชะตา: โชคลาภ ===\nผลลัพธ์: ${document.getElementById('result-badge').innerText}\n\n${document.getElementById('result-description').innerText}`;
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'luck-reading.txt'; a.click();
+        }
+        function restartQuiz() { currentQuestion = 0; userAnswers = new Array(questions.length).fill(null); document.getElementById('result-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); }
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำนายดวงชะตา: ความรัก & ความสัมพันธ์</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Prompt', sans-serif; }</style>
+</head>
+<body class="bg-gradient-to-br from-neutral-950 via-rose-950 to-black min-h-screen py-10 px-4 text-rose-50">
+    <div class="max-w-2xl mx-auto mb-4 flex justify-between items-center px-2">
+        <a href="index.html" class="text-xs bg-rose-900/40 hover:bg-rose-800/60 text-rose-200 px-3 py-1.5 rounded-lg border border-rose-700/40 transition">← กลับหน้าหลัก</a>
+        <span class="text-xs text-rose-400 font-semibold">❤️ ธีม: ความรักและความสัมพันธ์</span>
+    </div>
+
+    <div id="app" class="max-w-2xl mx-auto bg-neutral-900/95 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden border border-rose-800/50">
+        <div class="bg-gradient-to-r from-rose-950 via-pink-950 to-neutral-950 text-white p-6 text-center border-b border-rose-800/40">
+            <h1 class="text-2xl md:text-3xl font-bold mb-1 text-rose-200">❤️ พยากรณ์ความรัก & หัวใจ</h1>
+            <p class="text-rose-400 text-sm">อ่านกระแสความสัมพันธ์ คนคุย หรือเนื้อคู่ 10 ข้อ</p>
+        </div>
+
+        <div id="start-screen" class="p-8 text-center">
+            <div class="mb-6 text-rose-400">
+                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+            </div>
+            <h2 class="text-xl font-semibold text-rose-200 mb-3">สถานะหัวใจและพลังความรักของคุณในตอนนี้เป็นอย่างไร?</h2>
+            <p class="text-gray-400 mb-6 text-sm">สำรวจดวงชะตาความรักเพื่อทำความเข้าใจความรู้สึกและทิศทางหัวใจของคุณ</p>
+            <button onclick="startQuiz()" class="bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">เริ่มทำนายความรัก</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden p-6 md:p-8">
+            <div class="flex justify-between items-center mb-6 border-b border-rose-900/40 pb-4">
+                <span id="question-counter" class="text-sm font-semibold text-rose-300 bg-rose-950/80 px-3 py-1 rounded-full border border-rose-800/40">ข้อที่ 1 / 10</span>
+                <div class="w-1/2 bg-neutral-800 rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar" class="bg-rose-500 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+            <h3 id="question-text" class="text-lg md:text-xl font-medium text-rose-100 mb-6 min-h-[60px]"></h3>
+            <div id="options-container" class="space-y-3 mb-6"></div>
+            <div class="flex justify-between pt-4 border-t border-rose-900/40">
+                <button id="prev-btn" onclick="prevQuestion()" class="hidden text-gray-400 hover:text-white font-medium px-4 py-2 rounded-lg border border-rose-900/40 transition bg-neutral-800/50">ย้อนกลับ</button>
+                <div class="ml-auto"><button id="next-btn" onclick="nextQuestion()" disabled class="bg-neutral-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition">ถัดไป</button></div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden p-8 text-center">
+            <h2 class="text-2xl font-bold text-rose-200 mb-2">คำทำนายด้านความรักของคุณ</h2>
+            <div id="result-badge" class="text-base font-semibold text-rose-300 mb-4 bg-rose-950/80 inline-block px-4 py-1.5 rounded-full border border-rose-800/50"></div>
+            <p id="result-description" class="text-gray-300 text-sm md:text-base leading-relaxed mb-6 text-left bg-neutral-950/60 p-6 rounded-xl border border-rose-900/40"></p>
+            <div id="summary-box" class="mb-8 text-left bg-rose-950/40 p-4 rounded-xl border border-rose-900/50 hidden">
+                <h4 class="font-semibold text-rose-300 mb-2 text-sm">📜 รายละเอียดคำตอบ:</h4>
+                <div id="summary-content" class="text-xs text-gray-400 space-y-1 max-h-40 overflow-y-auto pr-2"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="downloadResult()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold py-3 px-6 rounded-xl shadow transition">📥 บันทึกคำทำนาย</button>
+                <button onclick="restartQuiz()" class="bg-neutral-800 hover:bg-neutral-700 text-gray-300 font-semibold py-3 px-6 rounded-xl transition">ทำนายใหม่อีกครั้ง</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "สถานะหัวใจและความสัมพันธ์ของคุณในปัจจุบันเป็นอย่างไร?", options: [{ text: "มีความรักที่ดี อบอุ่นและเข้าใจกัน", points: 3 }, { text: "มีงอนกันบ้างแต่เคลียร์กันได้", points: 2 }, { text: "โสดเหงา หรือมีความไม่แน่นอนสูง", points: 1 }] },
+            { q: "การสื่อสารและความเข้าใจกันระหว่างคุณกับคนพิเศษเป็นเช่นไร?", options: [{ text: "พูดคุยกันทุกเรื่อง เปิดใจรับฟังกันดีมาก", points: 3 }, { text: "คุยกันตามเวลาว่าง ทั่วไปปกติ", points: 2 }, { text: "สื่อสารกันน้อยลง เริ่มมีระยะห่าง", points: 1 }] },
+            { q: "ความรู้สึกไว้วางใจและความมั่นคงในความสัมพันธ์มีมากแค่ไหน?", options: [{ text: "มั่นใจและเชื่อใจกันร้อยเปอร์เซ็นต์", points: 3 }, { text: "มีความระแวงหรือกังวลเล็กน้อยตามประสา", points: 2 }, { text: "ไม่มั่นใจในความรู้สึกของอีกฝ่ายเลย", points: 1 }] },
+            { q: "หากมีปัญหาหรือเรื่องกระทบกระทั่งกัน คุณมักจะจัดการอย่างไร?", options: [{ text: "หันหน้าคุยกันด้วยเหตุผลทันที", points: 3 }, { text: "ต่างคนต่างเว้นระยะให้อารมณ์เย็นแล้วค่อยคุย", points: 2 }, { text: "เงียบใส่กันหรือปล่อยปัญหาค้างคา", points: 1 }] },
+            { q: "เสน่ห์และออร่าความรักของคุณในช่วงนี้ดึงดูดคนเข้ามาไหม?", options: [{ text: "มีคนเข้ามาสนใจหรือแสดงความรู้สึกดีๆ ด้วย", points: 3 }, { text: "เรื่อยๆ ใช้ชีวิตปกติ ยังไม่มีใครโดดเด่น", points: 2 }, { text: "ปิดกั้นตัวเอง ไม่อยากสนใจใคร", points: 1 }] },
+            { q: "ความคาดหวังต่ออนาคตในความสัมพันธ์ของคุณตรงกันไหม?", options: [{ text: "มองภาพอนาคตและเป้าหมายเดียวกันชัดเจน", points: 3 }, { text: "ค่อยๆ เรียนรู้กันไปทีละวัน", points: 2 }, { text: "มีความเห็นหรือทิศทางชีวิตที่ต่างกันมาก", points: 1 }] },
+            { q: "คุณรู้สึกอึดอัดหรือสูญเสียความเป็นตัวเองในความสัมพันธ์ไหม?", options: [{ text: "เป็นตัวของตัวเองได้อย่างเต็มที่และมีความสุข", points: 3 }, { text: "มีต้องปรับตัวเข้าหากันบ้าง", points: 2 }, { text: "รู้สึกอึดอัดและเหนื่อยล้ากับความสัมพันธ์", points: 1 }] },
+            { q: "ความโรแมนติกและความใส่ใจในความสัมพันธ์ช่วงนี้เป็นอย่างไร?", options: [{ text: "มีเซอร์ไพรส์หรือความหวานเติมเต็มเรื่อยๆ", points: 3 }, { text: "เรื่อยๆ เรียบง่ายตามวิถีชีวิตประจำวัน", points: 2 }, { text: "จืดจางไร้ความหวานโรแมนติก", points: 1 }] },
+            { q: "คุณคิดว่าความรักครั้งนี้จะนำพาการเติบโตมาสู่คุณหรือไม่?", options: [{ text: "ช่วยสนับสนุนและเติบโตไปด้วยกันอย่างดี", points: 3 }, { text: "ประคับประคองกันไปได้เรื่อยๆ", points: 2 }, { text: "รู้สึกบั่นทอนจิตใจและพลังงานชีวิต", points: 1 }] },
+            { q: "ภาพรวมดวงความรักของคุณในอีกไม่กี่เดือนข้างหน้าจะเป็นอย่างไร?", options: [{ text: "สมหวัง มีข่าวดี หรือความสัมพันธ์แน่นแฟ้นขึ้น", points: 3 }, { text: "ความสัมพันธ์ดำเนินไปอย่างมั่นคงสม่ำเสมอ", points: 2 }, { text: "ต้องใช้ความอดทนและเวลาทบทวนตัวเองสูง", points: 1 }] }
+        ];
+        let currentQuestion = 0; let userAnswers = new Array(questions.length).fill(null);
+        function startQuiz() { document.getElementById('start-screen').classList.add('hidden'); document.getElementById('quiz-screen').classList.remove('hidden'); loadQuestion(); }
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = `${currentQuestion + 1}. ${q.q}`;
+            document.getElementById('question-counter').textContent = `ข้อที่ ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            const container = document.getElementById('options-container'); container.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const isSelected = userAnswers[currentQuestion] === index;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border transition flex items-center justify-between ${isSelected ? 'border-rose-500 bg-rose-950/60 text-rose-200' : 'border-rose-900/40 bg-neutral-900/40 hover:bg-neutral-800 text-gray-300'}`;
+                btn.innerHTML = `<span>${opt.text}</span><span class="w-5 h-5 rounded-full border flex items-center justify-center ${isSelected ? 'border-rose-400 bg-rose-600 text-white' : 'border-gray-600'}">${isSelected ? '✓' : ''}</span>`;
+                btn.onclick = () => { userAnswers[currentQuestion] = index; loadQuestion(); };
+                container.appendChild(btn);
+            });
+            document.getElementById('prev-btn').classList.toggle('hidden', currentQuestion === 0);
+            const nextBtn = document.getElementById('next-btn');
+            if (userAnswers[currentQuestion] !== null) {
+                nextBtn.disabled = false; nextBtn.className = "bg-rose-600 hover:bg-rose-500 text-white font-bold py-2 px-6 rounded-lg shadow transition";
+                nextBtn.textContent = currentQuestion === questions.length - 1 ? "เปิดคำทำนาย" : "ถัดไป";
+            } else {
+                nextBtn.disabled = true; nextBtn.className = "bg-neutral-800 text-gray-500 font-semibold py-2 px-6 rounded-lg cursor-not-allowed transition";
+            }
+        }
+        function nextQuestion() { if (currentQuestion < questions.length - 1) { currentQuestion++; loadQuestion(); } else { showResult(); } }
+        function prevQuestion() { if (currentQuestion > 0) { currentQuestion--; loadQuestion(); } }
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden'); document.getElementById('result-screen').classList.remove('hidden');
+            const totalScore = userAnswers.reduce((sum, ansIdx, qIdx) => sum + (ansIdx !== null ? questions[qIdx].options[ansIdx].points : 0), 0);
+            let title = totalScore >= 25 ? "💖 ความรักหวานชื่น สมหวัง พลังหัวใจเปี่ยมสุข" : totalScore >= 18 ? "🌹 ความรักความสัมพันธ์มั่นคงอบอุ่น" : "⚠️ ช่วงทบทวนความรู้สึกและเยียวยาหัวใจ";
+            let desc = totalScore >= 25 ? "ดวงความรักโดดเด่นมาก คนมีคู่ความสัมพันธ์แน่นแฟ้น คนโสดมีเกณฑ์เจอคนถูกใจเข้ามาเติมเต็ม" : totalScore >= 18 ? "ความรักดำเนินไปอย่างราบรื่นเข้าใจกันดี หมั่นเติมความหวานให้กันสม่ำเสมอ" : "ช่วงนี้อาจมีความไม่เข้าใจหรือความเหนื่อยล้าในความสัมพันธ์ ควรใช้เวลาพูดคุยและทบทวนความรู้สึกกัน";
+            document.getElementById('result-badge').textContent = title; document.getElementById('result-description').innerHTML = desc;
+            const summaryBox = document.getElementById('summary-box'), summaryContent = document.getElementById('summary-content');
+            summaryBox.classList.remove('hidden'); summaryContent.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx] !== null ? q.options[userAnswers[idx]].text : "ไม่ได้ตอบ";
+                summaryContent.innerHTML += `<div class="border-b border-rose-900/30 pb-1 mb-1"><strong>ข้อ ${idx + 1}:</strong> ${q.q}<br><span class="text-rose-400">❤️ เลือก: ${ans}</span></div>`;
+            });
+        }
+        function downloadResult() {
+            let report = `=== ทำนายดวงชะตา: ความรัก ===\nผลลัพธ์: ${document.getElementById('result-badge').innerText}\n\n${document.getElementById('result-description').innerText}`;
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'love-reading.txt'; a.click();
+        }
+        function restartQuiz() { currentQuestion = 0; userAnswers = new Array(questions.length).fill(null); document.getElementById('result-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); }
+    </script>
+</body>
+</html>
